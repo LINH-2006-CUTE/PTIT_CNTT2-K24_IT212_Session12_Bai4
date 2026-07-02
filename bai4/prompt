@@ -1,0 +1,27 @@
+Tôi đã hoàn thành mã nguồn API Spring Boot cho tính năng Đăng ký mở tài khoản cơ bản  ở Bài tập 03. API này tiếp nhận 4 trường: fullName, phone, email, citizenId. Bây giờ, tôi cần chuẩn bị tài liệu kiểm thử trước khi bàn giao hệ thống.
+Hãy đóng vai một Senior QA Engineer / QA Lead có 10 năm kinh nghiệm trong lĩnh vực kiểm thử các hệ thống Ngân hàng số và FinTech. Hãy giúp tôi lên kịch bản kiểm thử một cách toàn diện, thẳng thắn, và bóc tách được các góc khuất dễ gây lỗi hệ thống.
+ Hãy thiết kế một bảng danh sách Test Case chi tiết cho API này bằng định dạng Markdown. Bảng cần bao gồm các cột: Test Case ID, Phân loại , Trường kiểm thử, Mô tả kịch bản, Dữ liệu đầu vào , Kết quả mong đợi
+Yêu cầu: Phải bao phủ đầy đủ các trường hợp:
+ Positive: Dữ liệu hoàn toàn hợp lệ.
+ Negative: Thiếu trường bắt buộc, sai cấu trúc email, số điện thoại không phải đầu số VN, số CCCD chứa chữ, dữ liệu bị trùng lặp 
+ Boundary: Số CCCD 11 số hoặc 13 số , tên quá dài hoặc chứa ký tự đặc biệt độc lạ, số điện thoại thừa/thiếu số.
+
+ * prompt 2:
+Hãy đóng vai một Data Engineer để sinh cho tôi một tập dữ liệu giả lập (Mock Data) gồm đúng 50 dòng (không tính dòng tiêu đề) để phục vụ việc test hiệu năng và test giao diện. 
+- Định dạng yêu cầu: CSV 
+- Các cột dữ liệu: full_name, phone, email, citizen_id.
+- Quy tắc dữ liệu bắt buộc
+  + full_name: Phải là tên người Việt Nam viết bằng tiếng Việt có dấu hợp lệ 
+  + phone: Phải bắt đầu bằng các đầu số di động hợp lệ của Việt Nam và có độ dài đúng 10 chữ số.
+  + email: Định dạng email hợp lệ cấu trúc tên không dấu kết hợp đuôi phổ biến (@gmail.com, @yahoo.com, @outlook.com).
+  + citizen_id: Đúng định dạng CCCD Việt Nam gồm chính xác 12 chữ số
+
+ * prompt 3:
+Dựa trên cấu trúc mã nguồn Spring Boot của `AccountServiceImpl` và `AccountController` ở Bài tập 03, hãy đóng vai Senior Developer viết mã nguồn cho lớp Unit Test:
+1. Sử dụng thư viện JUnit 5 và Mockito (@Mock, @InjectMocks).
+2. Viết class `AccountServiceImplTest` để kiểm thử tầng Service. Cần viết ít nhất 3 hàm test:
+   - testRegisterAccount_Success(): Luồng chuẩn lưu thành công.
+   - testRegisterAccount_DuplicateCitizenId_ThrowsException(): Luồng lỗi khi trùng số CCCD.
+   - testRegisterAccount_DuplicateEmail_ThrowsException(): Luồng lỗi khi trùng Email.
+3. Sử dụng Mockito.when() và verify() để giả lập hành vi của `UserAccountRepository` một cách chuẩn mực.
+Viết code sạch, có JavaDoc và comment tiếng Việt giải thích rõ ràng mục đích của từng đoạn assert hay thiết lập giả lập (Given-When-Then).
